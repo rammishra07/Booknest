@@ -6,14 +6,22 @@ const app = express();
 app.use(express.json())
 app.use(cors())
 const db = mysql.createConnection({
-    host:"localhost",
-    user:"root",
-    password:"Devansh@1234",
-    database:"test"
-})
+  host: "localhost",
+  user: "root",
+  password: "Nimi@114",
+  database: "booknest",
+});
+
+db.connect((err) => {
+  if (err) {
+    console.error(" MySQL connection failed:", err.message);
+  } else {
+    console.log(" MySQL connected successfully");
+  }
+});
 
 app.get("/",(req,res)=>{
-    res.status(201).send("Hello Base Ping!")
+    res.status(201).send("Hello Mr. User!")
 })
 
 app.get("/books",(req,res)=>{
