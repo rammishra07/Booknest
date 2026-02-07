@@ -5,7 +5,7 @@ import { useNavigate,useLocation } from "react-router-dom"
 const Update = () => {
   const [book,setBook] = useState({
     title:"",
-    desc:"",
+    description:"",
     price:null,
     cover:""
   })
@@ -31,7 +31,7 @@ const Update = () => {
     <div className="form">
       <h1>Update Book</h1>
       <input type="text" placeholder="Title" onChange={handleChange} name="title"/>
-      <input type="text" placeholder="Description" onChange={handleChange} name="desc"/>
+      <input type="text" placeholder="description" onChange={handleChange} name="description"/>
       <input type="number" placeholder="Price" onChange={handleChange} name="price"/>
       <input type="text" placeholder="Cover" onChange={handleChange} name="cover"/>
       <button className="formButton" onClick={handleClick}>Update</button>

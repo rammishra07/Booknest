@@ -34,9 +34,12 @@ const Books = () => {
             <div className="books">
                 {books.map((book, index) => (
                     <div className="book" key={index}>
-                        {book.cover && <img src={book.cover} alt="" />}
+                        {book.cover?.startsWith("http") && (
+                  <img src={book.cover} alt={book.title} />
+                      )}
+
                         <h2>{book.title}</h2>
-                        <p>{book.desc}</p>
+                        <p>{book.description}</p>
                         <span>{book.price}</span>
                         <button className="delete" onClick={()=>handleDelete(book.id)}>Delete</button>
                         <button className="update"><Link style={{textDecoration:"none"}} to={`/update/${book.id}`}>Update</Link></button>
